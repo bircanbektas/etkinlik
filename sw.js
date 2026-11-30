@@ -1,7 +1,7 @@
-/* Farkındalık ve Gelişim Grubu — çevrimdışı destek (service worker)
+/* Kendini Bil — çevrimdışı destek (service worker)
    Strateji: önce internetten en güncel sayfa; internet yoksa son kaydedilen kopya.
    Firebase / Google istekleri hiç önbelleğe alınmaz (kayıtlar hep canlı). */
-const SURUM = 'fg-etkinlik-v1';
+const SURUM = 'fg-etkinlik-v2';
 const DOSYALAR = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

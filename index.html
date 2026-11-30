@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Farkındalık ve Gelişim Grubu · Etkinlikler</title>
-<meta name="description" content="Farkındalık ve Gelişim Grubu etkinlik takvimi ve katılım kaydı.">
+<title>Kendini Bil · Etkinlikler</title>
+<meta name="description" content="Kendini Bil etkinlik takvimi ve katılım kaydı.">
 <meta name="theme-color" content="#0f4c5c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FG Etkinlik">
+<meta name="apple-mobile-web-app-title" content="Kendini Bil">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +53,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu .sar{display:flex;align-items:center;gap:1rem;min-height:68px;flex-wrap:wrap;padding-block:.4rem}
 .logo{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-family:var(--baslik);font-weight:700;font-size:1.05rem;line-height:1.15;margin-right:auto}
 .logo svg{width:40px;height:40px;flex:none}
+.logo .marka{font-size:1.3rem;font-weight:700;letter-spacing:.08em;white-space:nowrap}
 .menu nav{display:flex;gap:.3rem;flex-wrap:wrap}
 .menu nav a{color:#fff;text-decoration:none;font-weight:700;padding:.5rem .8rem;border-radius:10px;min-height:48px;display:flex;align-items:center}
 .menu nav a:hover{background:rgba(255,255,255,.12)}
@@ -225,9 +226,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <header class="menu">
   <div class="sar">
-    <a class="logo" href="#ust" aria-label="Farkındalık ve Gelişim Grubu, sayfanın başı">
+    <a class="logo" href="#ust" aria-label="Kendini Bil, sayfanın başı">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#13606f"/><path d="M32 14c6 7 9 13 9 19a9 9 0 0 1-18 0c0-6 3-12 9-19z" fill="#f2c14e"/><path d="M14 40c6-2 12 0 18 6 6-6 12-8 18-6-2 8-9 12-18 12s-16-4-18-12z" fill="#fff"/></svg>
-      <span>Farkındalık ve<br>Gelişim Grubu</span>
+      <span class="marka">KENDİNİ BİL</span>
     </a>
     <nav aria-label="Sayfa bölümleri">
       <a href="#takvim-bolum">Takvim</a>
@@ -243,8 +244,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="sar">
       <div>
         <p class="ust-yazi">Etkinlik takvimi ve kayıt</p>
-        <h1>Birlikte öğrenelim, birlikte gelişelim</h1>
-        <p class="giris">Atölyeler, sohbetler ve buluşmalar burada. Katılmak istediğiniz etkinliği seçin, adınızı ve telefonunuzu yazın. Kaydınız hemen listeye eklenir.</p>
+        <h1>Kendini tanı, birlikte gelişelim</h1>
+        <p class="giris">Farkındalık atölyeleri, sohbetler ve buluşmalar burada. Katılmak istediğiniz etkinliği seçin, adınızı ve telefonunuzu yazın. Kaydınız hemen listeye eklenir.</p>
         <div class="ekle-kutu" id="ekleKutu" hidden>
           <button class="ekle-btn" id="ekleBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v6M9 11h6"/><path d="M10.5 18.5h3"/></svg>
@@ -294,6 +295,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <button class="btn cerceve-ana kucuk" id="yonetimCik" type="button">← Siteye dön</button>
   </div>
   <div class="y-izgara">
+    <div>
     <form class="panel" id="yeniForm" novalidate>
       <h2>Yeni etkinlik ekle</h2>
       <div class="alan"><label for="y-ad">Etkinlik adı</label><input id="y-ad" maxlength="80" placeholder="Örn: Nefes ve farkındalık atölyesi"></div>
@@ -315,13 +317,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="hata" id="y-hata" hidden></div>
       <button class="btn yesil" type="submit" id="y-kaydet">Etkinliği yayınla</button>
     </form>
+    <form class="panel" id="d-form" novalidate>
+      <h2>Düzenleyiciler</h2>
+      <p class="ipucu">Buraya eklenen Google (Gmail) hesapları siteye “Düzenleyici girişi” ile girip etkinlik ekleyebilir, kayıtları ve telefonları görebilir. Yalnızca güvendiğiniz kişileri ekleyin.</p>
+      <div id="d-liste"></div>
+      <div class="alan"><label for="d-eposta">Yeni düzenleyicinin e-postası</label><input id="d-eposta" type="email" inputmode="email" autocomplete="off" placeholder="ornek@gmail.com"></div>
+      <div class="hata" id="d-hata" hidden></div>
+      <button class="btn cerceve-ana kucuk" type="submit" id="d-ekle">Düzenleyici ekle</button>
+    </form>
+    </div>
     <div id="yonetimListe"><div class="durum">Yükleniyor…</div></div>
   </div>
 </main>
 
 <footer class="altbilgi">
   <div class="sar">
-    <div><b>Farkındalık ve Gelişim Grubu</b><br>Etkinlik takvimi ve katılım listesi</div>
+    <div><b>KENDİNİ BİL</b><br>Etkinlik takvimi ve katılım listesi</div>
     <button class="btn" id="yoneticiGiris" type="button">Düzenleyici girişi</button>
   </div>
 </footer>
@@ -343,8 +354,8 @@ var FIREBASE_AYAR = {
   messagingSenderId: "470836760559",
   appId: "1:470836760559:web:dc282384cbf1e513bc301a"
 };
-// Düzenleyici Google hesapları (firestore.rules içindeki listeyle aynı olmalı)
-var YONETICI_EPOSTALAR = ['bircanbektas02@gmail.com'];
+// Ana düzenleyici (firestore.rules içindekiyle aynı). Diğerleri sitedeki panelden eklenir.
+var ANA_YONETICI = 'bircanbektas02@gmail.com';
 /* ===================================================================== */
 
 var DEMO_MOD = !FIREBASE_AYAR.apiKey || FIREBASE_AYAR.apiKey.indexOf('BURAYA') === 0;
@@ -492,6 +503,17 @@ function firebaseKatmani() {
           baslangic: F.Timestamp.fromMillis(istanbulMs(ev.tarih, ev.saat)), kisiler: {}, olusturma: F.serverTimestamp()
         });
       },
+      // Düzenleyici mi? (ayarlar/yoneticiler okunabiliyorsa evet — kurallar karar verir)
+      yetkiKontrol: function () {
+        return F.getDoc(F.doc(db, 'ayarlar', 'yoneticiler')).then(function () { return true; }, function (e) {
+          if (e && e.code === 'permission-denied') return false; throw e;
+        });
+      },
+      duzenleyiciDinle: function (cb) {
+        return F.onSnapshot(F.doc(db, 'ayarlar', 'yoneticiler'), function (d) { cb(((d.exists() && d.data().epostalar) || []).slice()); }, function () {});
+      },
+      duzenleyiciEkle: function (ep) { return F.setDoc(F.doc(db, 'ayarlar', 'yoneticiler'), { epostalar: F.arrayUnion(ep) }, { merge: true }); },
+      duzenleyiciSil: function (ep) { return F.setDoc(F.doc(db, 'ayarlar', 'yoneticiler'), { epostalar: F.arrayRemove(ep) }, { merge: true }); },
       linkKaydet: function (id, link) { return F.updateDoc(etkRef(id), { baglanti: link }); },
       kisiCikar: function (id, k) {
         var b = F.writeBatch(db), alan = {}; alan['kisiler.' + k] = F.deleteField();
@@ -547,7 +569,11 @@ function demoKatmani() {
       delete x.kisiler[k]; delete v.tel[e.id + k]; yay(); return bekle();
     },
     oturum: function (cb) { cb(null); },
-    giris: function () { return bekle(YONETICI_EPOSTALAR[0]); },
+    giris: function () { return bekle(ANA_YONETICI); },
+    yetkiKontrol: function () { return bekle(true); },
+    duzenleyiciDinle: function (cb) { var yay2 = function () { cb((v.yon || []).slice()); }; dinleyiciler.push(yay2); setTimeout(yay2, 50); },
+    duzenleyiciEkle: function (ep) { v.yon = v.yon || []; if (v.yon.indexOf(ep) < 0) v.yon.push(ep); yay(); return bekle(); },
+    duzenleyiciSil: function (ep) { v.yon = (v.yon || []).filter(function (x) { return x !== ep; }); yay(); return bekle(); },
     cikis: function () { return bekle(); },
     yoneticiDinle: function (cb) {
       dinleyiciler.push(function (h) { cb(h.slice().sort(function (a, b) { return b.baslangic - a.baslangic; })); });
@@ -822,26 +848,58 @@ function telIptalPenceresi(e) {
 /* =====================================================================
    DÜZENLEYİCİ
    ===================================================================== */
-var Y = { eposta: null, liste: [], tel: {}, durdur: null };
-function yetkili(ep) { return !!ep && YONETICI_EPOSTALAR.map(function (x) { return x.toLowerCase(); }).indexOf(ep) >= 0; }
+var Y = { eposta: null, yetkili: false, liste: [], tel: {}, durdur: null, yonDinliyor: false };
 
+function yetkiyiSina(b) {
+  return VK.yetkiKontrol().then(function (ok) {
+    b.disabled = false;
+    if (!ok) { toast(Y.eposta + ' hesabı düzenleyici olarak tanımlı değil. Bir düzenleyiciden sizi eklemesini isteyin.'); VK.cikis(); Y.eposta = null; return; }
+    Y.yetkili = true; yonetimAc();
+  }, function () { b.disabled = false; toast('Bağlantı sorunu oldu. Tekrar deneyin.'); });
+}
 $('yoneticiGiris').onclick = function () {
   if (!VK) return;
-  if (yetkili(Y.eposta)) return yonetimAc();
-  var b = $('yoneticiGiris'); b.disabled = true;
-  VK.giris().then(function (ep) {
-    b.disabled = false; Y.eposta = ep;
-    if (!yetkili(ep)) { toast(ep + ' hesabı düzenleyici olarak tanımlı değil.'); VK.cikis(); Y.eposta = null; return; }
-    yonetimAc();
-  }, function (err) {
+  var b = $('yoneticiGiris');
+  if (Y.yetkili) return yonetimAc();
+  b.disabled = true;
+  if (Y.eposta) return yetkiyiSina(b);   // zaten Google ile girilmiş
+  VK.giris().then(function (ep) { Y.eposta = ep; yetkiyiSina(b); }, function (err) {
     b.disabled = false;
-    toast(err && err.code === 'auth/unauthorized-domain' ? 'Bu site adresi Firebase\'de izinli değil. KURULUM.txt 6. adıma bakın.' : 'Giriş yapılamadı. Tekrar deneyin.');
+    toast(err && err.code === 'auth/unauthorized-domain' ? 'Bu site adresi Firebase\'de izinli değil (Authentication > Settings > Authorized domains).' :
+      err && err.code === 'auth/popup-closed-by-user' ? 'Giriş penceresi kapatıldı.' : 'Giriş yapılamadı. Tekrar deneyin.');
   });
+};
+
+/* --- Düzenleyici listesi --- */
+function duzenleyicilerCiz(liste) {
+  var h = '<div class="y-kisi"><span>' + esc(ANA_YONETICI) + '<small>Ana düzenleyici (çıkarılamaz)</small></span></div>';
+  h += liste.filter(function (x) { return x !== ANA_YONETICI; }).map(function (ep) {
+    return '<div class="y-kisi"><span>' + esc(ep) + (ep === Y.eposta ? '<small>Siz</small>' : '') + '</span>' +
+      '<button class="btn cerceve-kirmizi" type="button" data-d="sil" data-ep="' + esc(ep) + '">Çıkar</button></div>';
+  }).join('');
+  $('d-liste').innerHTML = h;
+}
+$('d-liste').addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-d]'); if (!b || b.disabled) return;
+  if (!ikiAdim(b, 'Emin misiniz? Tekrar dokunun')) return;
+  b.disabled = true;
+  VK.duzenleyiciSil(b.getAttribute('data-ep')).then(function () { toast('Düzenleyici çıkarıldı.'); }, function () { b.disabled = false; toast('Çıkarılamadı. Tekrar deneyin.'); });
+});
+$('d-form').onsubmit = function (ev) {
+  ev.preventDefault();
+  var ep = $('d-eposta').value.trim().toLowerCase(), h = $('d-hata'); h.hidden = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ep)) { h.textContent = 'Geçerli bir e-posta yazın. Örnek: ayse@gmail.com'; h.hidden = false; return; }
+  var b = $('d-ekle'); b.disabled = true;
+  VK.duzenleyiciEkle(ep).then(function () {
+    b.disabled = false; $('d-eposta').value = '';
+    toast(ep + ' eklendi. Siteye kendi Google hesabıyla girebilir.');
+  }, function () { b.disabled = false; h.textContent = 'Eklenemedi. Tekrar deneyin.'; h.hidden = false; });
 };
 function yonetimAc() {
   $('site').hidden = true; $('yonetim').hidden = false; window.scrollTo(0, 0);
   $('yoneticiKim').textContent = (DEMO_MOD ? 'Deneme modu · ' : '') + 'Giriş: ' + Y.eposta;
-  if (!Y.durdur) Y.durdur = VK.yoneticiDinle(yonetimCiz, function () { toast('Etkinlikler okunamadı. Hesabınızın firestore.rules içinde yazılı olduğundan emin olun.'); }) || true;
+  if (!Y.durdur) Y.durdur = VK.yoneticiDinle(yonetimCiz, function () { toast('Etkinlikler okunamadı. Sayfayı yenileyip tekrar girin.'); }) || true;
+  if (!Y.yonDinliyor) { Y.yonDinliyor = true; VK.duzenleyiciDinle(duzenleyicilerCiz); }
 }
 $('yonetimCik').onclick = function () { $('yonetim').hidden = true; $('site').hidden = false; ciz(); };
 

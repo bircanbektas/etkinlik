@@ -1,7 +1,7 @@
 {
-  "name": "Farkındalık ve Gelişim Grubu Etkinlikleri",
-  "short_name": "FG Etkinlik",
-  "description": "Farkındalık ve Gelişim Grubu etkinlik takvimi ve katılım kaydı.",
+  "name": "Kendini Bil Etkinlikleri",
+  "short_name": "Kendini Bil",
+  "description": "Kendini Bil etkinlik takvimi ve katılım kaydı.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
